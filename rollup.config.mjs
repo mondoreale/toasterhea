@@ -35,7 +35,11 @@ export default [
         plugins: [dts()],
         output: [
             {
-                file: './dist/index.d.ts',
+                file: './dist/index.d.mts',
+                format: 'es',
+            },
+            {
+                file: './dist/index.d.cts',
                 format: 'es',
             },
         ],
