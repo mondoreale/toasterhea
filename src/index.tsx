@@ -333,7 +333,7 @@ export function toaster() {
         create<T>(component: T) {
             type Props = T extends FC<infer R> ? R : never
 
-            type OwnProps = Prettify<Omit<Props, 'resolve' | 'reject'>>
+            type OwnProps = Omit<Props, 'resolve' | 'reject'>
 
             type ResolveType = Props extends { resolve: (...args: infer A) => void }
                 ? [] extends A
@@ -411,10 +411,6 @@ export function toaster() {
         },
     }
 }
-
-type Prettify<T> = {
-    [K in keyof T]: T[K]
-} & {}
 
 type RequiredKeys<T> = {
     [K in keyof T]-?: {} extends Pick<T, K> ? never : K
